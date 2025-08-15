@@ -1,3 +1,30 @@
+# The classic PigDice game done in RUST.
+
+PigDice is a classic dice game of strategy and risk management for two or more players. The objective is to be the first player to reach a target score (typically 100 points) by accumulating points through rolling dice.
+
+This simple yet compelling gameplay makes PigDice an excellent choice for programming projects, as it demonstrates concepts like game loops, state management, random number generation, and user input handling.
+
+## Game Rules
+
+### Basic Gameplay
+- Players take turns rolling a single six-sided die
+- On each turn, a player can roll the die multiple times to accumulate points
+- The sum of all rolls in a turn is added to the player's total score
+- A player can choose to "hold" at any time during their turn, banking their accumulated points for that turn
+
+### The Risk
+- If a player rolls a **1**, they lose all points accumulated during that turn (not their total score)
+- Their turn immediately ends and passes to the next player
+- This creates the central tension: continue rolling for more points or play it safe and hold
+
+### Winning
+- The first player to reach or exceed the target score (usually 100 points) wins the game
+- The game ends immediately when a player reaches the target score.
+
+## Strategy Elements
+
+The game involves balancing risk versus reward - players must decide whether to continue rolling for potentially higher scores or secure their current points by holding. The threat of rolling a 1 and losing turn progress creates engaging decision-making moments throughout the game.
+
 # eframe template
 
 [![dependency status](https://deps.rs/repo/github/emilk/eframe_template/status.svg)](https://deps.rs/repo/github/emilk/eframe_template)
