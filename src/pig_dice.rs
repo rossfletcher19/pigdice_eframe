@@ -122,10 +122,8 @@ pub fn pig_dice(ui: &mut Ui, gamestate: &mut GameState) {
                 gamestate.hold();
             }
         });
-    } else {
-        if ui.button("Restart Game").clicked() {
-            gamestate.reset();
-        }
+    } else if ui.button("Restart Game").clicked() {
+        gamestate.reset();
     }
 
     ui.separator();
