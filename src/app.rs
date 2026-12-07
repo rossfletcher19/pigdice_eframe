@@ -70,9 +70,9 @@ impl eframe::App for TemplateApp {
 
         egui::CentralPanel::default().show(ctx, |ui| {
             // The central panel the region left after adding TopPanel's and SidePanel's
-            ui.heading("eframe template");
+            ui.heading("Pig Dice");
             ui.add(egui::github_link_file!(
-                "https://github.com/emilk/eframe_template/blob/main/",
+                "https://github.com/rossfletcher19/pigdice_eframe/blob/main/",
                 "Source code."
             ));
 
@@ -89,8 +89,6 @@ impl eframe::App for TemplateApp {
             ui.separator();
 
             pig_dice::pig_dice(ui, &mut self.state);
-
-
 
             ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
                 powered_by_egui_and_eframe(ui);
