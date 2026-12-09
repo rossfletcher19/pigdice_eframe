@@ -68,31 +68,34 @@ impl eframe::App for TemplateApp {
             });
         });
 
+        egui::TopBottomPanel::bottom("bottom_panel").show(ctx, |ui| {
+            powered_by_egui_and_eframe(ui);
+            egui::warn_if_debug_build(ui);
+        });
+
         egui::CentralPanel::default().show(ctx, |ui| {
             // The central panel the region left after adding TopPanel's and SidePanel's
-            ui.heading("Pig Dice");
-            ui.add(egui::github_link_file!(
-                "https://github.com/rossfletcher19/pigdice_eframe/blob/main/",
-                "Source code."
-            ));
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                ui.heading("Pig Dice");
+                ui.add(egui::github_link_file!(
+                    "https://github.com/rossfletcher19/pigdice_eframe/blob/main/",
+                    "Source code."
+                ));
 
-            ui.horizontal(|ui| {
-                ui.label("Write something: ");
-                ui.text_edit_singleline(&mut self.label);
-            });
+                ui.horizontal(|ui| {
+                    ui.label("Write something: ");
+                    ui.text_edit_singleline(&mut self.label);
+                });
+                ui.label(format!("You wrote: {}", self.label));
 
-            ui.add(egui::Slider::new(&mut self.value, 0.0..=10.0).text("value"));
-            if ui.button("Increment").clicked() {
-                self.value += 1.0;
-            }
+                ui.add(egui::Slider::new(&mut self.value, 0.0..=10.0).text("value"));
+                if ui.button("Increment").clicked() {
+                    self.value += 1.0;
+                }
 
-            ui.separator();
+                ui.separator();
 
-            pig_dice::pig_dice(ui, &mut self.state);
-
-            ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
-                powered_by_egui_and_eframe(ui);
-                egui::warn_if_debug_build(ui);
+                pig_dice::pig_dice(ui, &mut self.state);
             });
         });
         fn powered_by_egui_and_eframe(ui: &mut egui::Ui) {
