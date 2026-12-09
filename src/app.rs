@@ -80,6 +80,7 @@ impl eframe::App for TemplateApp {
                 ui.label("Write something: ");
                 ui.text_edit_singleline(&mut self.label);
             });
+            ui.label(format!("You wrote: {}", self.label));
 
             ui.add(egui::Slider::new(&mut self.value, 0.0..=10.0).text("value"));
             if ui.button("Increment").clicked() {
